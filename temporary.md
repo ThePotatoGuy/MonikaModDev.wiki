@@ -1,6 +1,3 @@
-# UPDATE
-Recent development will change some of the required/available properties in the sprite JSONs. It is recommended to wait until the next official release before making sprite JSONs.
-
 Version 0.9.4 introduced adding sprites via JSON files.
 
 # TOC
@@ -12,7 +9,7 @@ Version 0.9.4 introduced adding sprites via JSON files.
 6. [Prog Points](https://github.com/Monika-After-Story/MonikaModDev/wiki/Adding-Sprite-Objects#prog-points)
 7. [Gift Reactions](https://github.com/Monika-After-Story/MonikaModDev/wiki/Adding-Sprite-Objects#gift-reactions)
 8. [Available Exprops](https://github.com/Monika-After-Story/MonikaModDev/wiki/Adding-Sprite-Objects#available-exprops)
-9. [Version History]https://github.com/Monika-After-Story/MonikaModDev/wiki/Adding-Sprite-Objects#version-history)
+9. [Version History](https://github.com/Monika-After-Story/MonikaModDev/wiki/Adding-Sprite-Objects#version-history)
 
 # Installing Sprite Packs
 
@@ -114,7 +111,18 @@ Requirements for submissions:
     "acs_type": "accessory-type",
     "mux_type": [
         "list-of-mutually-exclusive-types"
-    ]
+    ],
+    "arm_split": {
+        "default": "0",
+        "l_default": "1",
+        "use_reg_for_l": true,
+        "p1": "*",
+        "p2": "",
+        "p3": "1",
+        "p4": "0",
+        "p5": "*",
+        "p6": "1"
+    }
 }
 ```
 
@@ -125,6 +133,7 @@ Requirements for submissions:
     "name": "id-of-sprite",
     "img_sit": "base_filename_without_extension",
     "pose_map": {
+        "mpm_type": 0,
         "default": true,
         "l_default": false,
         "use_reg_for_l": false,
@@ -153,7 +162,6 @@ Requirements for submissions:
     },
     "unlock": true,
     "dryrun": false,
-    "fallback": false
 }
 ```
 
@@ -164,6 +172,7 @@ Requirements for submissions:
     "name": "id-of-sprite",
     "img_sit": "base_filename_without_extension",
     "pose_map": {
+        "mpm_type": 1,
         "default": "steepling",
         "l_default": "def|def",
         "use_reg_for_l": true,
@@ -192,10 +201,64 @@ Requirements for submissions:
     },
     "giftname": "gift_filename_without_extension",
     "dryrun": false,
-    "fallback": true,
     "hair_map": {
         "all": "def",
         "bun": "def"
+    },
+    "pose_arms": {
+        "default": {
+            "both": "steepling",
+            "bback": false,
+            "bfront": true
+        },
+        "l_default": {
+            "both": "steepling",
+            "bback": false,
+            "bfront": true
+        },
+        "use_reg_for_l": false,
+        "p1": {
+            "both": "steepling",
+            "bback": false,
+            "bfront": true
+        },
+        "p2": {
+            "both": "crossed",
+            "bback": true,
+            "bfront": true
+        },
+        "p3": {
+            "left": "rest",
+            "lback": false,
+            "lfront": true,
+            "right": "restpoint",
+            "rback": false,
+            "rfront": true
+        },
+        "p4": {
+            "left": "down",
+            "lback": false,
+            "lfront": true,
+            "right": "pointright",
+            "rback": false,
+            "rfront": true
+        },
+        "p5": {
+            "left": "def",
+            "lback": false,
+            "lfront": true,
+            "right": "def",
+            "rback": true,
+            "rfront": true
+        },
+        "p6": {
+            "left": "down",
+            "lback": true,
+            "lfront": false,
+            "right": "down",
+            "rback": true,
+            "rfront": false
+        }
     }
 }
 ```
@@ -439,4 +502,5 @@ All reaction labels **must** start with a call to `mas_getSpriteObjInfo` and end
 
 # Version History
 
+* 0.10.0 - Updated to work with the new split-base system
 * 0.9.4 - Created
