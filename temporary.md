@@ -74,6 +74,7 @@ Requirements for submissions:
 ## ACS
 ```json
 {
+    "version": 2,
     "type": 0,
     "name": "id-of-sprite",
     "img_sit": "base_filename_without_extension",
@@ -129,6 +130,7 @@ Requirements for submissions:
 ## Hair
 ```json
 {
+    "version": 2,
     "type": 1,
     "name": "id-of-sprite",
     "img_sit": "base_filename_without_extension",
@@ -168,6 +170,7 @@ Requirements for submissions:
 # Clothes
 ```json
 {
+    "version": 2,
     "type": 2,
     "name": "id-of-sprite",
     "img_sit": "base_filename_without_extension",
