@@ -123,7 +123,9 @@ Requirements for submissions:
         "p4": "0",
         "p5": "*",
         "p6": "1"
-    }
+    },
+    "dlg_desc": "user friendly name of accessory",
+    "dlg_plural": false
 }
 ```
 
@@ -355,6 +357,12 @@ These properites are for only ACS sprites
 * `arm_split`: (`object`) [PoseMap object](#posemap-object)
     * **required** if `rec_layer` is 8 (BSE) or 9 (ASE). ignored otherwise
     * each value should be a string. See [PoseMap object](#posemap-object) for more info.
+* `dlg_desc`: (`string`) user-friendly name of this accessory
+    * **required** if `dlg_plural` is provided. Ignored otherwise.
+    * This is used in dialogue. Think "Thank you for this **black bow**".
+* `dlg_plural`: (`boolean`) determines if the `dlg_desc` should be used with plural or singular demonstratives (or other grammar terms)
+    * **required** if `dlg_desc` is provided. Ignored otherwise.
+    * This is used in dialogue. Think "Thank you for **this** black bow".
 
 ### Hair specific
 These properties are only for Hair sprites
@@ -561,10 +569,12 @@ All reaction labels **must** start with a call to `mas_getSpriteObjInfo` and end
 | ---               | :---: | :---:     | :---:     | ---       | ---   |
 | `desired-ribbon`  |       |           | X         | forces a ribbon to be worn when switching to these clothes | `name` of the ribbon to wear, as a `string` |
 | `ribbon`          |       | X         |           | enables ribbons for this hairstyle | ignored |
+| `ribbon-like`     | X     |           |           | flags that this ACS functions like the ribbon (hair tie) | ignored |
 | `ribbon-off`      |       | X         |           | removes ribbon if worn when switching to this hairstyle | ignored |
 | `ribbon-restore`  |       | X         |           | restores previously used ribbon when switching to this hairstyle, if found | ignored |
 
 # Version History
 
+* 0.10.2 - Added Additional exprops and json props
 * 0.10.0 - Updated to work with the new split-base system
 * 0.9.4 - Created
