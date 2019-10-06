@@ -460,6 +460,7 @@ Many of the values (except for `use_reg_for_l`) are different for each sprite ty
 * `pointright` - left arm is down, right arm extends far right and points right
 * `down` - both arms down
 * `def|def` - default leaning with default arms
+* `downleftpointright` - left arm is down, right arm is points right like in `restleftpointright`
 
 ### Selectable object
 These properties are for Selectable objects (`select_info`)
